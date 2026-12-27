@@ -1,0 +1,229 @@
+/* ===== Cores do cliente ===== */
+:root {
+    --amora: #6b2148;
+    --creme: #fff8f3;
+    --texto: #2e2229;
+}
+
+/* ===== Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    background: var(--creme);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.1;
+}
+
+h2 {
+    margin-bottom: 24px;
+}
+
+/* ===== Barra fixa ===== */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+}
+
+.barra {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: var(--creme);
+    box-shadow: 0 2px 8px rgba(46, 34, 41, 0.12);
+}
+
+.barra a {
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.barra .marca {
+    color: var(--amora);
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.menu {
+    display: none;
+}
+
+.barra .agendar {
+    background: #0f7a3f;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-weight: bold;
+}
+
+/* ===== Topo ===== */
+header {
+    background:
+        linear-gradient(rgba(107, 33, 72, 0.75), rgba(107, 33, 72, 0.75)),
+        url("img/topo.jpg") center / cover;
+    color: white;
+    text-align: center;
+    padding: 120px 24px;
+}
+
+header p {
+    font-size: 1.25rem;
+    margin-top: 8px;
+}
+
+header a {
+    display: inline-block;
+    margin-top: 24px;
+    background: var(--creme);
+    color: var(--amora);
+    padding: 12px 24px;
+    border-radius: 24px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ===== Serviços ===== */
+.cards {
+    display: grid;
+    gap: 16px;
+}
+
+article {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+
+article:hover {
+    transform: translateY(-4px);
+}
+
+.icone {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 12px;
+    fill: none;
+    stroke: var(--amora);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ===== Sobre ===== */
+#sobre {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+}
+
+#sobre img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 12px;
+}
+
+#sobre h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.25;
+    margin-bottom: 16px;
+}
+
+.etiqueta {
+    color: var(--amora);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.diferenciais {
+    list-style: none;
+    margin-top: 24px;
+}
+
+.diferenciais li {
+    padding: 12px 0;
+    border-top: 1px solid rgba(107, 33, 72, 0.15);
+}
+
+.diferenciais li::before {
+    content: "✓";
+    color: var(--amora);
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+/* ===== Contato ===== */
+#contato iframe {
+    width: 100%;
+    height: 320px;
+    margin-top: 24px;
+    border: 0;
+    border-radius: 12px;
+}
+
+/* ===== Rodapé ===== */
+footer {
+    background: var(--amora);
+    color: white;
+    text-align: center;
+    padding: 24px;
+}
+
+/* ===== Computador (768px ou mais) ===== */
+@media (min-width: 768px) {
+    .barra {
+        padding: 12px 10%;
+    }
+
+    .menu {
+        display: flex;
+        gap: 32px;
+    }
+
+    .menu a:hover {
+        color: var(--amora);
+        text-decoration: underline;
+    }
+
+    header {
+        text-align: left;
+        padding: 220px 10%;
+        background:
+            linear-gradient(to right, rgba(107, 33, 72, 0.9) 30%, rgba(107, 33, 72, 0.1)),
+            url("img/topo.jpg") center 30% / cover;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #sobre {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+    }
+
+    #sobre img {
+        height: 460px;
+    }
+}
